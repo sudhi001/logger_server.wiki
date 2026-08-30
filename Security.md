@@ -114,6 +114,27 @@ agent is not one you control end to end, use `read`.
 
 Turn the endpoint off entirely with `LOGGER_MCP_ENABLED=false`.
 
+## Webhook alerting
+
+A webhook URL tells the server to make a request from inside your network, so
+outbound delivery is constrained by default: loopback, private ranges,
+link-local (including the cloud metadata endpoint at 169.254.169.254),
+unique-local IPv6 and IPv4-mapped forms of all of them are refused. Hostnames
+are resolved and every address checked, then checked again immediately before
+each delivery.
+
+`LOGGER_WEBHOOK_ALLOW_PRIVATE=true` opts out for an internal relay. It relaxes
+addresses only; `file://` and malformed URLs stay rejected either way.
+
+Alert rules are readable but **not creatable** over MCP at any access level.
+Creating one hands the server a URL it will POST log contents to, and while the
+guard stops internal probing it cannot stop exfiltration to a public address —
+so that stays a human action.
+
+Rules may carry an HMAC-SHA256 signing secret, delivered as
+`x-logger-signature`. Verify it against the raw bytes received; the secret is
+never returned by the API.
+
 ## What this is not
 
 Not an audit log, and not a compliance system. It is a debugging tool. Do not

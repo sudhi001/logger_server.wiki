@@ -5,6 +5,7 @@
 - [[Quick Start|Quick-Start]]
 - [[Connect Your App|Connect-Your-App]]
 - [[Connect an AI Agent|Connect-An-AI-Agent]]
+- [[Alerting]]
 
 **Reference**
 - [[API Reference|API-Reference]]

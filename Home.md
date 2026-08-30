@@ -33,6 +33,14 @@ watch them arrive live in a browser tab.
    same moment, pushes to anyone watching. Neither waits for the other.
 3. **You watch** — lines appear as they happen. No refresh, no polling.
 
+## Get told when something breaks
+
+Alert rules watch the stream and post to Slack, Discord, PagerDuty or any
+webhook. Firing is threshold + window + cooldown — "3 errors in 5 minutes, then
+quiet for 15" — so a crash loop sends one message, not a thousand.
+
+See [[Alerting]].
+
 ## Ask an AI agent about your logs
 
 It speaks the Model Context Protocol, so an assistant can search, correlate and
@@ -68,10 +76,10 @@ on the free tier of anything.
 
 | | Before (JVM) | Now (Rust) |
 |---|---|---|
-| Memory, idle | ~250–400 MB | **11.1 MB** |
-| Memory, 400 watching | — | **17.2 MB** |
+| Memory, idle | ~250–400 MB | **15.1 MB** |
+| Memory, 400 watching | — | **~21 MB** |
 | Startup | 2–5 s | **~25 ms** |
-| Download size | 271 MB | **2.5 MB** |
+| Download size | 271 MB | **~5 MB** compressed |
 | Logs per second | ~2–5 k | **~38 k** (with search indexing) |
 
 Measured from `/proc` on the real image, not estimated. The reasoning is in

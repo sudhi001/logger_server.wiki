@@ -112,6 +112,19 @@ About 10–20 ms across 100,000 rows — it is a real index, not a scan. Keeping
 costs roughly 25% of write throughput (~38k logs/second instead of ~50k), which
 is a trade worth making.
 
+### Will it tell me when something breaks?
+
+Yes, if you add an alert rule. Rules post to Slack, Discord, PagerDuty or any
+webhook when matching logs cross a threshold inside a window, then stay quiet
+for a cooldown so a crash loop does not flood the channel. See [[Alerting]].
+
+### Can a webhook URL be used to attack my network?
+
+Not by default. The server refuses to deliver to loopback, private ranges and
+link-local addresses — including 169.254.169.254, the cloud metadata endpoint —
+and re-checks immediately before each delivery in case DNS changed its answer.
+`LOGGER_WEBHOOK_ALLOW_PRIVATE=true` opts out for a deliberate internal relay.
+
 ### Something is broken.
 
 [[Troubleshooting]] covers the common cases: `401`s, cookies not sticking,
