@@ -1,10 +1,19 @@
+<img src="https://raw.githubusercontent.com/sudhi001/logger_server/main/docs/images/icon.svg" width="72" height="72">
+
 # Remote Logger
 
 **See what your mobile app is doing on someone else's phone — live, in your browser.**
 
 [Live demo](https://logger-server-z5w8.onrender.com) ·
 [Source](https://github.com/sudhi001/logger_server) ·
-[Docker Hub](https://hub.docker.com/r/sudhis/logger_server)
+[Docker Hub](https://hub.docker.com/r/sudhis/logger_server) ·
+[crates.io](https://crates.io/crates/logger_server)
+
+```sh
+brew install sudhi001/tap/logger-server   # macOS
+cargo install logger_server               # any Rust toolchain
+docker pull sudhis/logger_server:latest   # anywhere
+```
 
 ![The dashboard](https://raw.githubusercontent.com/sudhi001/logger_server/main/docs/images/dashboard.jpg)
 

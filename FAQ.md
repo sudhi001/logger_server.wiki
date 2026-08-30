@@ -100,10 +100,11 @@ provisioning devices. [[Security]] covers this.
 
 ### Can I install it without Docker?
 
-On macOS, yes:
+Yes, two ways:
 
 ```sh
-brew install sudhi001/tap/logger-server
+brew install sudhi001/tap/logger-server   # macOS
+cargo install logger_server               # anywhere with a Rust toolchain
 ```
 
 ### How fast is search?
