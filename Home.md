@@ -33,6 +33,19 @@ watch them arrive live in a browser tab.
    same moment, pushes to anyone watching. Neither waits for the other.
 3. **You watch** — lines appear as they happen. No refresh, no polling.
 
+## Ask an AI agent about your logs
+
+It speaks the Model Context Protocol, so an assistant can search, correlate and
+summarise your logs instead of you scrolling through them.
+
+```sh
+claude mcp add --transport http logger https://your-logger.example.com/mcp \
+  --header "Authorization: Bearer $LOGGER_ADMIN_TOKEN"
+```
+
+See [[Connect an AI Agent|Connect-An-AI-Agent]] — including the access levels,
+and why `read` is the safer default.
+
 ## Start here
 
 | If you want to… | Read |
@@ -59,7 +72,7 @@ on the free tier of anything.
 | Memory, 400 watching | — | **17.2 MB** |
 | Startup | 2–5 s | **~25 ms** |
 | Download size | 271 MB | **2.5 MB** |
-| Logs per second | ~2–5 k | **~50 k** |
+| Logs per second | ~2–5 k | **~38 k** (with search indexing) |
 
 Measured from `/proc` on the real image, not estimated. The reasoning is in
 [[Architecture]].

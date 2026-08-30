@@ -82,6 +82,36 @@ separate database server would use more memory than the log server does.
 Yes. It is one binary with no outbound calls and no CDN dependencies — the
 dashboard is compiled into it — so it works on a fully isolated network.
 
+### Can an AI assistant read my logs?
+
+Yes — the server is an MCP endpoint. An agent can search all history, pull the
+lines around any log, aggregate by level and device, and list devices, so it
+answers by looking things up rather than guessing. See
+[[Connect an AI Agent|Connect-An-AI-Agent]].
+
+### Is it safe to let an agent connect?
+
+In `read` mode, yes: it can query and nothing else. The thing to think about is
+that your logs contain text your app was handed — user input, server responses —
+and the agent reads that text. In `admin` mode the agent also holds a
+revoke-device tool, which a log line written to look like an instruction could
+try to aim. Set `LOGGER_MCP_MODE=read` unless you specifically want an agent
+provisioning devices. [[Security]] covers this.
+
+### Can I install it without Docker?
+
+On macOS, yes:
+
+```sh
+brew install sudhi001/tap/logger-server
+```
+
+### How fast is search?
+
+About 10–20 ms across 100,000 rows — it is a real index, not a scan. Keeping it
+costs roughly 25% of write throughput (~38k logs/second instead of ~50k), which
+is a trade worth making.
+
 ### Something is broken.
 
 [[Troubleshooting]] covers the common cases: `401`s, cookies not sticking,

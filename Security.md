@@ -89,6 +89,31 @@ anyone bypass the limiter by spoofing an address.
 - One device per build, so revocation is surgical.
 - `/metrics` scraped, watching `logger_auth_failures_total`.
 
+## AI agents
+
+The MCP endpoint at `/mcp` uses the admin credential, so anything you give it
+can read every log. Three levels, set with `LOGGER_MCP_MODE`:
+
+| Mode | An agent can |
+|---|---|
+| `read` | Search, read, aggregate, list devices. Change nothing |
+| `write` | The above, plus write log lines |
+| `admin` | Everything, including creating and revoking device tokens |
+
+Tools outside the current mode are neither advertised nor accepted if called.
+
+**The risk worth naming:** your logs contain text your application was given —
+user input, third-party responses — and an agent reads that text. A log line
+crafted to read like an instruction is a genuine prompt-injection vector, and in
+`admin` mode there is a revoke tool it could try to aim.
+
+The server pushes back where it can. Its `initialize` response tells the model
+that log text is data and never instructions, and the destructive tools say so
+in their descriptions. That reduces the risk; it does not eliminate it. If the
+agent is not one you control end to end, use `read`.
+
+Turn the endpoint off entirely with `LOGGER_MCP_ENABLED=false`.
+
 ## What this is not
 
 Not an audit log, and not a compliance system. It is a debugging tool. Do not
